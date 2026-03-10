@@ -18,7 +18,7 @@ The key finding: a naive WM comparison gives chance-level identification. The
 **ego-matched training protocol** we introduce reaches 91.6% accuracy at K=10
 steps and, acting on that identification via policy switching, achieves a
 coordination gain statistically indistinguishable from oracle performance
-(p = 0.0002 vs no-adaptation baseline; p = 0.247 vs oracle).
+(p = 0.0002 vs no-adaptation baseline, p = 0.247 vs oracle).
 
 ---
 
@@ -35,7 +35,7 @@ create genuine interdependence:
 
 - **Simultaneous coverage reward.** The full bonus fires only when *both* agents are
   within `COVER_RADIUS=0.3` of their respective landmarks at the same time. Arriving
-  alone earns nothing; coordination timing matters.
+  alone earns nothing. Coordination timing matters.
 
 - **Momentum coupling.** Agents within `DRAG_RADIUS=0.4` of each other exchange a
   fraction of velocity. An agent's trajectory is physically influenced by its
@@ -57,7 +57,7 @@ enable near-oracle partner identification.
 
 ---
 
-## The Core Idea: Ego-Matched World Models
+## Ego-Matched World Models
 
 <p align="center">
   <img src="outputs/figures/ego_matching_diagram.png" width="700" alt="Ego-matching diagram">

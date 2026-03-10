@@ -37,7 +37,7 @@ agreements about who covers which landmark.
 
 ---
 
-## Conventions Are Real: The Cross-Play Gap
+## Cross-Play Gap
 
 Before asking whether conventions are detectable, we confirm they exist and matter.
 
@@ -61,11 +61,11 @@ convention detection solves.
 
 **What are the conventions?** Logging landmark assignments at episode end reveals that
 neither population develops a strong stable preference: in Pop-A self-play, agent 0 ends
-nearest landmark 0 in 48% of episodes; in Pop-B self-play, 43%. The conventions are not
+nearest landmark 0 in 48% of episodes. In Pop-B self-play, 43%. The conventions are not
 primarily about which agent covers which landmark — they are about timing and movement
 style. The momentum coupling creates interdependence in *when* and *how fast* agents
 move, not only where they end up. An agent trained with Pop-A partners learns to
-anticipate Pop-A's movement timing; when dropped with a Pop-B partner, those anticipations
+anticipate Pop-A's movement timing. When dropped with a Pop-B partner, those anticipations
 are systematically wrong, producing the cross-play penalty even when both agents ultimately
 split the landmarks.
 
@@ -89,7 +89,7 @@ distribution varies — isolating partner convention encoding from ego-policy no
 
 ---
 
-## The Core Contribution: Ego-Matched WM Protocol
+## Ego-Matched WM Protocol
 
 **The identification task:** Ego agent is always Pop-A. Partner is Pop-A or Pop-B
 (unknown, 50/50). After K steps, classify partner as the WM with lower cumulative
@@ -128,7 +128,7 @@ partner-convention signal.
 
 ---
 
-## Identification Is Actionable: The Adaptation Experiment
+## Adaptation Experiment
 
 High identification accuracy is only useful if acting on it improves coordination.
 
@@ -178,7 +178,7 @@ oracle performance. Convention detection via ego-matched WMs is actionable.
 
 ---
 
-## Negative Control: Simple_Spread (No Conventions)
+## Negative Control: Simple_Spread
 
 To confirm the approach discriminates between environments that form conventions
 and those that do not, we apply the same evaluation to `simple_spread_v3` with
@@ -211,7 +211,7 @@ error signals. The method correctly detects the absence of conventions.
 
 ---
 
-## Analysis: Why Planning with Aligned WMs Doesn't Help
+## Planning with Aligned WMs
 
 A natural follow-up is: if WMs encode partner conventions, shouldn't two agents
 planning with aligned WMs coordinate better than two agents planning with misaligned WMs?
@@ -236,13 +236,13 @@ neither agent is at a model-quality disadvantage. n=300 episodes per condition.
 | H=3 | -9.712 ± 21.3 | -1.309 ± 18.4 | -3.320 ± 20.2 | -6.392 | 0.0002 | +2.010 | 0.204 |
 
 The result is asymmetric with no consistent alignment effect. WM-AA underperforms
-at H=3 (p=0.0002 vs Misaligned); WM-BB does not (p=0.204). The confound-controlled
+at H=3 (p=0.0002 vs Misaligned). WM-BB does not (p=0.204). The confound-controlled
 design rules out the alternative explanation (quality difference between WMs) and
 points to a genuine boundary condition: without communication, aligned world models
 don't help because there is no mechanism for the alignment to produce coordinated
 behavior. Two agents planning in the same model still choose actions independently.
 The Adaptation experiment works because the ego agent *acts differently* based on
-the identification; planning with aligned WMs provides no equivalent behavioral signal.
+the identification. Planning with aligned WMs provides no equivalent behavioral signal.
 This predicts that WM alignment should matter in communicative settings, where aligned
 models would correctly interpret partner signals that misaligned models would not.
 
@@ -264,7 +264,7 @@ models would correctly interpret partner signals that misaligned models would no
 **The central finding:** World models trained on multi-agent trajectory data
 implicitly encode partner behavioral conventions. The encoding is strong enough
 to identify an unknown partner's convention with 91.6% accuracy after 10 steps
-— but only with the correct ego-matched protocol; naive comparison gives chance-level
+— but only with the correct ego-matched protocol. Naive comparison gives chance-level
 results in both environments. Crucially, the identification is actionable: an
 agent that identifies its partner after 10 steps and switches policy achieves a
 significant coordination gain (p=0.0002) that is statistically indistinguishable
@@ -282,7 +282,7 @@ training protocol — is as important as the empirical result.
 
 2. **N-population scaling.** With 2 populations, identification is binary (A or B).
    With N populations, the WM comparison becomes a nearest-neighbor lookup over N
-   ego-matched pairs. The accuracy-vs-K curve will degrade with N; characterizing
+   ego-matched pairs. The accuracy-vs-K curve will degrade with N. Characterizing
    this degradation is the key scaling question.
 
 3. **Episode length scaling.** K=10 warmup consumes 40% of a 25-step episode — an
