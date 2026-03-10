@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+outputs/trajectories/
+outputs/policies/
+outputs/world_models/
+outputs/partner_models/
+outputs/logs/
+outputs/simple_spread/
+outputs/README.html
+outputs/report.html
